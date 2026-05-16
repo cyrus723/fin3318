@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 1: Short Selling - FIN 3318</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" />
+  <style>
+    :root { --r-heading-color: #1a3a5c; --r-link-color: #1a3a5c; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+    .reveal {
+      width: 100vw;
+      height: 100vh;
+      font-size: 30px;
+    }
+    .reveal .slides section {
+      box-sizing: border-box;
+      padding: 20px 34px;
+    }
+    .reveal h1, .reveal h2 { color: #1a3a5c; }
+    .reveal h1 { font-size: 2.05em; }
+    .reveal h2 { font-size: 1.5em; margin-bottom: 0.35em; }
+    .reveal h3 { color: #2e6da4; font-size: 0.95em; }
+    .reveal p, .reveal li { line-height: 1.22; }
+    .reveal ul, .reveal ol { margin-top: 0.25em; margin-bottom: 0.25em; }
+    .box {
+      background: #eef4fb;
+      border-left: 5px solid #2e6da4;
+      padding: 0.5em 1em;
+      margin: 0.5em 0;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    .loss { border-left-color: #c0392b; background: #fdf0ee; }
+    .profit { border-left-color: #27ae60; background: #edfaf1; }
+    .warn { border-left-color: #e67e22; background: #fef6ed; }
+    table { font-size: 0.72em; border-collapse: collapse; width: 100%; }
+    th { background: #1a3a5c; color: white; padding: 6px 10px; }
+    td { padding: 5px 10px; border-bottom: 1px solid #ddd; text-align: right; }
+    td:first-child { text-align: left; }
+    tr:nth-child(even) td { background: #f4f8fd; }
+    .green { color: #27ae60; font-weight: bold; }
+    .red   { color: #c0392b; font-weight: bold; }
+    .small { font-size: 0.75em; color: #555; }
+    .formula { font-family: monospace; font-size: 0.9em; background: #f0f0f0; padding: 2px 6px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- Slide 1: Title -->
+    <section>
+      <h1>Short Selling</h1>
+      <h3>FIN 3318 - Investment Analysis</h3>
+      <p style="color:#555; font-size:0.8em;">Module 1 &nbsp;|&nbsp; Reading + Numerical Examples</p>
+    </section>
+
+    <!-- Slide 2: Learning Objectives -->
+    <section>
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>Explain the mechanics of a short sale</li>
+        <li>Calculate profit and loss on a short position</li>
+        <li>Compute return on margin for a short trade</li>
+        <li>Identify the risks unique to short selling</li>
+        <li>Define margin call and explain when it is triggered</li>
+      </ul>
+    </section>
+
+    <!-- Slide 3: What Is Short Selling? -->
+    <section>
+      <h2>What Is Short Selling?</h2>
+      <ol>
+        <li><strong>Borrow</strong> shares from a broker</li>
+        <li><strong>Sell</strong> them immediately at the current market price</li>
+        <li>Wait for the price to <strong>fall</strong></li>
+        <li><strong>Buy back</strong> shares at the lower price (<em>cover</em>)</li>
+        <li><strong>Return</strong> shares to broker - keep the difference</li>
+      </ol>
+      <div class="box warn" style="margin-top:0.8em;">
+        Profit only if the price <strong>falls</strong>. Loss if the price <strong>rises</strong>.
+      </div>
+    </section>
+
+    <!-- Slide 4: Mechanics Diagram -->
+    <section>
+      <h2>The Short Sale Flow</h2>
+      <table>
+        <tr><th>Step</th><th>Action</th><th>Cash / Shares</th></tr>
+        <tr><td>1. Open</td><td>Borrow 100 shares from broker</td><td>+100 shares (borrowed)</td></tr>
+        <tr><td>2. Sell</td><td>Sell 100 shares @ $50</td><td>+$5,000 proceeds</td></tr>
+        <tr><td>3. Margin deposit</td><td>Post 50% initial margin</td><td>-$2,500 cash deposited</td></tr>
+        <tr><td>4. Wait</td><td>Stock price changes...</td><td>-</td></tr>
+        <tr><td>5. Cover</td><td>Buy 100 shares @ new price</td><td>-$ new price x 100</td></tr>
+        <tr><td>6. Return</td><td>Return shares to broker</td><td>-100 shares</td></tr>
+      </table>
+    </section>
+
+    <!-- Slide 5: Profit Scenario -->
+    <section>
+      <h2>Example A - Profit Scenario</h2>
+      <p>XYZ Corp: Short 100 shares @ <strong>$50</strong>. Price falls to <strong>$35</strong>.</p>
+      <table>
+        <tr><th>Item</th><th>Calculation</th><th>Amount</th></tr>
+        <tr><td>Short sale proceeds</td><td>100 x $50</td><td>$5,000</td></tr>
+        <tr><td>Cost to cover</td><td>100 x $35</td><td>-$3,500</td></tr>
+        <tr><td><strong>Gross profit</strong></td><td>$5,000 - $3,500</td><td class="green">$1,500</td></tr>
+        <tr><td>Initial margin deposit</td><td>50% x $5,000</td><td>$2,500</td></tr>
+        <tr><td><strong>Return on margin</strong></td><td>$1,500 / $2,500</td><td class="green">60%</td></tr>
+      </table>
+      <div class="box profit" style="margin-top:0.6em;">
+        Stock fell <strong>30%</strong>, but return on margin = <strong>60%</strong> - leverage at work.
+      </div>
+    </section>
+
+    <!-- Slide 6: Loss Scenario -->
+    <section>
+      <h2>Example B - Loss Scenario</h2>
+      <p>XYZ Corp: Short 100 shares @ <strong>$50</strong>. Price <em>rises</em> to <strong>$60</strong>.</p>
+      <table>
+        <tr><th>Item</th><th>Calculation</th><th>Amount</th></tr>
+        <tr><td>Short sale proceeds</td><td>100 x $50</td><td>$5,000</td></tr>
+        <tr><td>Cost to cover</td><td>100 x $60</td><td>-$6,000</td></tr>
+        <tr><td><strong>Gross loss</strong></td><td>$5,000 - $6,000</td><td class="red">-$1,000</td></tr>
+        <tr><td>Initial margin deposit</td><td>50% x $5,000</td><td>$2,500</td></tr>
+        <tr><td><strong>Return on margin</strong></td><td>-$1,000 / $2,500</td><td class="red">-40%</td></tr>
+      </table>
+      <div class="box loss" style="margin-top:0.6em;">
+        Stock rose only <strong>20%</strong>, but loss on margin = <strong>-40%</strong>.
+      </div>
+    </section>
+
+    <!-- Slide 7: Margin Call -->
+    <section>
+      <h2>Margin Call</h2>
+      <p>Brokers set a <strong>maintenance margin</strong> (commonly 30%). A margin call is triggered when:</p>
+      <div class="box formula" style="text-align:center; font-size:1em;">
+        Equity in account &lt; Maintenance margin x Value of short position
+      </div>
+      <br/>
+      <p><strong>Example:</strong> Maintenance margin = 30%, short 100 shares originally @ $50.</p>
+      <ul>
+        <li>Equity = Proceeds + Deposit - Current value of shares</li>
+        <li>Margin call price <span class="formula">P* = ($5,000 + $2,500) / (100 x 1.30) = <strong>$57.69</strong></span></li>
+        <li>If XYZ rises above <strong>$57.69</strong>, you receive a margin call</li>
+      </ul>
+      <div class="box warn">You must deposit more cash or your broker closes the position.</div>
+    </section>
+
+    <!-- Slide 8: Additional Costs -->
+    <section>
+      <h2>Short Seller's True Costs</h2>
+      <table>
+        <tr><th>Cost</th><th>Who Pays</th></tr>
+        <tr><td>Stock borrow fee</td><td>Short seller pays lender (via broker)</td></tr>
+        <tr><td>Dividends</td><td>Short seller must pay any dividends to lender</td></tr>
+        <tr><td>Interest on margin loan</td><td>Short seller (if margin is borrowed cash)</td></tr>
+        <tr><td>Broker commissions</td><td>Both open and close transactions</td></tr>
+      </table>
+      <div class="box warn" style="margin-top:0.7em;">
+        These costs mean short selling is time-sensitive - the longer you hold, the higher the carry cost.
+      </div>
+    </section>
+
+    <!-- Slide 9: Key Formulas -->
+    <section>
+      <h2>Key Formulas</h2>
+      <table>
+        <tr><th>Formula</th><th>Expression</th></tr>
+        <tr><td>Gross profit / loss</td><td>(P<sub>sell</sub> - P<sub>cover</sub>) x Shares</td></tr>
+        <tr><td>Return on margin</td><td>Profit / Initial Margin Deposit</td></tr>
+        <tr><td>Initial margin deposit</td><td>Initial Margin % x P<sub>sell</sub> x Shares</td></tr>
+        <tr><td>Margin call price</td><td>(Proceeds + Deposit) / (Shares x (1 + Maint. %))</td></tr>
+      </table>
+    </section>
+
+    <!-- Slide 10: Practice Problem -->
+    <section>
+      <h2>Practice Problem</h2>
+      <div class="box" style="font-size:0.9em;">
+        You short 200 shares of ABC Inc. at <strong>$80</strong> per share.<br/>
+        Initial margin requirement: <strong>50%</strong>. Maintenance margin: <strong>30%</strong>.
+      </div>
+      <ol style="font-size:0.88em; margin-top:0.7em;">
+        <li>How much must you deposit as initial margin?</li>
+        <li>If ABC falls to <strong>$60</strong>, what is your profit and return on margin?</li>
+        <li>If ABC rises to <strong>$90</strong>, what is your loss and return on margin?</li>
+        <li>At what price will you receive a margin call?</li>
+      </ol>
+      <p class="small" style="margin-top:0.8em;">Answers in the solution notebook: <code>notebooks/01_short_sale.ipynb</code></p>
+    </section>
+
+    <!-- Slide 11: Key Takeaways -->
+    <section>
+      <h2>Key Takeaways</h2>
+      <ul>
+        <li>Short selling profits from <strong>falling</strong> prices</li>
+        <li>Leverage amplifies both gains <em>and</em> losses</li>
+        <li>Maximum gain is capped at 100% (price -> $0); maximum loss is <strong>unlimited</strong></li>
+        <li>Margin calls force premature closing if the price rises too far</li>
+        <li>Carry costs (borrow fee, dividends) make timing critical</li>
+      </ul>
+    </section>
+
+  </div><!-- /slides -->
+</div><!-- /reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    width: 1280,
+    height: 720,
+    margin: 0.08,
+    minScale: 0.2,
+    maxScale: 1.0,
+    controls: true,
+    progress: true,
+    center: true,
+  });
+</script>
+</body>
+</html>
